@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes — Kesos y Kosas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    .hero-pagina { background: var(--oscuro); padding: 50px 0; position: relative; overflow: hidden; }
+.hero-pagina::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('img/clientes.jfif');
+  background-size: cover;
+  background-position: center;
+  filter: blur(4px) brightness(.35);
+  transform: scale(1.05); /* evita bordes blancos por el blur */
+  z-index: 0;
+}
+
+/* Asegura que el contenido quede encima */
+.hero-pagina .container {
+  position: relative;
+  z-index: 1;
+}
+
+    /* Tipos de clientes */
+    .tipos-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 36px; }
+    .tipo-card {
+      background: var(--blanco); border: 1px solid var(--gris-claro);
+      border-radius: var(--radio); padding: 24px 16px;
+      text-align: center; transition: box-shadow .2s, transform .18s;
+    }
+    .tipo-card:hover { box-shadow: var(--sombra-m); transform: translateY(-2px); }
+    .tipo-icon {
+      width: 52px; height: 52px; margin: 0 auto 14px;
+      background: rgba(196,18,48,.07); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tipo-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--rojo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .tipo-nombre { font-family: var(--f-cond); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+
+    /* Historia de éxito */
+    .exito-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
+    .exito-texto { }
+    .exito-texto .cita {
+      font-size: 15px; color: var(--gris); line-height: 1.8;
+      font-style: italic; margin: 16px 0 24px;
+      padding-left: 18px; border-left: 3px solid var(--rojo);
+    }
+    .exito-stat {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--blanco); border: 1px solid var(--gris-claro);
+      border-left: 4px solid var(--rojo);
+      border-radius: var(--radio); padding: 16px 20px;
+    }
+    .exito-num { font-family: var(--f-titulo); font-size: 38px; font-weight: 900; color: var(--rojo); line-height: 1; white-space: nowrap; }
+    .exito-desc { font-size: 13px; color: var(--gris); line-height: 1.55; }
+    .exito-imagen { border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra-m); }
+    .exito-imagen img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .exito-imagen-footer { padding: 16px 20px; border-top: 1px solid var(--gris-claro); background: var(--blanco); }
+    .exito-imagen-footer .estrellas { color: var(--amarillo); font-size: 13px; margin-bottom: 6px; }
+    .exito-imagen-footer p { font-size: 13px; color: var(--gris); font-style: italic; line-height: 1.6; margin-bottom: 6px; }
+    .exito-imagen-footer strong { font-family: var(--f-cond); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rojo); }
+
+    /* Testimonios */
+    .testimonios-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 36px; }
+    .testimonio-card { background: var(--blanco); border: 1px solid var(--gris-claro); border-radius: var(--radio); padding: 24px; }
+    .estrellas { color: var(--amarillo); font-size: 14px; margin-bottom: 12px; }
+    .testimonio-texto { font-size: 14px; color: var(--gris); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+    .testimonio-autor { display: flex; align-items: center; gap: 10px; }
+    .autor-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--rojo); color: var(--blanco); font-family: var(--f-cond); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .autor-nombre { font-weight: 600; font-size: 13px; }
+    .autor-rol { font-size: 12px; color: var(--gris); }
+
+    /* Formulario de asesoría */
+    .asesoria-wrap { max-width: 620px; margin: 0 auto; }
+    .asesoria-form { background: var(--blanco); border: 1px solid var(--gris-claro); border-radius: var(--radio); padding: 32px; margin-top: 32px; }
+    .form-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-grupo { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .form-grupo:last-child { margin-bottom: 0; }
+    .form-grupo label { font-family: var(--f-cond); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+    .req { color: var(--rojo); }
+    .form-grupo input, .form-grupo select {
+      padding: 10px 13px; border: 1.5px solid var(--gris-claro);
+      border-radius: var(--radio-sm); font-family: var(--f-cuerpo);
+      font-size: 14px; background: var(--blanco); color: var(--oscuro);
+      outline: none; transition: border-color .18s; width: 100%;
+    }
+    .form-grupo input:focus, .form-grupo select:focus { border-color: var(--rojo); }
+    .form-grupo input::placeholder { color: var(--gris); opacity: .6; }
+    .btn-enviar { width: 100%; justify-content: center; margin-top: 6px; padding: 12px; font-size: 14px; }
+    .btn-enviar svg { width: 16px; height: 16px; fill: none; stroke: var(--blanco); stroke-width: 2; stroke-linecap: round; }
+  </style>
+</head>
+<body>
+
+<div class="anuncio-bar">Productos de alta calidad para tu negocio — Consulta nuestras condiciones especiales</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><a href="index.html"><img src="img/logookesos.png" alt="Kesos y Kosas"></a></div>
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar productos…">
+      <button aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg></button>
+    </div>
+    <div class="header-actions">
+      <div class="location-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Escobedo, N.L.</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html"      id="nav-inicio">Inicio</a>
+    <a href="nosotros.html"   id="nav-nosotros">Nosotros</a>
+    <a href="productos.html"  id="nav-productos">Productos</a>
+    <a href="sucursales.html" id="nav-sucursales">Sucursales</a>
+    <a href="clientes.html"   id="nav-clientes" class="active">Clientes</a>
+    <a href="bolsa.html"      id="nav-bolsa">Bolsa de Trabajo</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero-pagina">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span class="breadcrumb-sep">›</span><span>Clientes</span></div>
+    <h1 class="titulo-seccion titulo-blanco" style="margin-top:10px">¡Haz crecer tu negocio <span>con Kesos y Kosas!</span></h1>
+    <p style="color:rgba(255,255,255,.6);font-size:15px;margin-top:12px;max-width:520px;line-height:1.65">Ofrecemos productos de la más alta calidad para negocios que buscan los mejores ingredientes a precios competitivos.</p>
+  </div>
+</div>
+
+<!-- Tipos de clientes -->
+<section class="seccion">
+  <div class="container">
+    <span class="etiqueta">¿Quiénes nos eligen?</span>
+    <h2 class="titulo-seccion" style="margin-top:6px">Tipos de <span>clientes</span></h2>
+    <div class="tipos-grid">
+      <div class="tipo-card">
+        <div class="tipo-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 2h18l-2 7H5L3 2z"/><path d="M5 9l2 13h10l2-13"/><path d="M9 9v13"/><path d="M15 9v13"/></svg>
+        </div>
+        <div class="tipo-nombre">Restaurantes</div>
+      </div>
+      <div class="tipo-card">
+        <div class="tipo-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <div class="tipo-nombre">Hoteles</div>
+      </div>
+      <div class="tipo-card">
+        <div class="tipo-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="tipo-nombre">Puntos de Venta</div>
+      </div>
+      <div class="tipo-card">
+        <div class="tipo-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <div class="tipo-nombre">Comedores Industriales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Historia de éxito -->
+<div style="background:var(--crema-osc);padding:60px 0">
+  <div class="container">
+    <div class="exito-grid">
+      <div class="exito-texto">
+        <span class="etiqueta">Historia de éxito</span>
+        <h2 class="titulo-seccion" style="margin-top:6px;margin-bottom:4px">Restaurante <span>"La Parrilla del Chef"</span></h2>
+        <p style="color:var(--gris);font-size:13px;margin-bottom:0">Chef Luis Ramírez — Monterrey, N.L.</p>
+        <p class="cita">"Desde que comenzamos a abastecernos con Kesos y Kosas, la calidad de nuestras carnes mejoró notablemente y nuestros clientes lo notaron de inmediato. La atención personalizada y los precios competitivos nos han ayudado a crecer."</p>
+        <div class="exito-stat">
+          <div class="exito-num">+30%</div>
+          <div class="exito-desc">Incremento en ventas tras cambiar a Kesos y Kosas como proveedor principal de carnes.</div>
+        </div>
+      </div>
+      <div class="exito-imagen">
+        <img src="img/historia-exito.jpg" alt="Restaurante La Parrilla del Chef">
+        <div class="exito-imagen-footer">
+          <div class="estrellas">★★★★★</div>
+          <p>"Aumentamos nuestras ventas un 30% gracias a la calidad de los productos."</p>
+          <strong>Chef Luis Ramírez</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonios -->
+<section class="seccion">
+  <div class="container">
+    <span class="etiqueta">Opiniones</span>
+    <h2 class="titulo-seccion" style="margin-top:6px">Lo que dicen nuestros <span>clientes</span></h2>
+    <div class="testimonios-grid">
+      <div class="testimonio-card">
+        <div class="estrellas">★★★★★</div>
+        <p class="testimonio-texto">"Excelente lugar, compro jamón, queso y pan de hamburguesa. Siempre frescos y a muy buen precio."</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">MG</div>
+          <div><div class="autor-nombre">María González</div><div class="autor-rol">Cliente frecuente</div></div>
+        </div>
+      </div>
+      <div class="testimonio-card">
+        <div class="estrellas">★★★★★</div>
+        <p class="testimonio-texto">"Una salchichonería muy surtida. Encuentras cosas muy baratas con buena calidad y el personal siempre amable."</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">RL</div>
+          <div><div class="autor-nombre">Roberto López</div><div class="autor-rol">Cliente frecuente</div></div>
+        </div>
+      </div>
+      <div class="testimonio-card">
+        <div class="estrellas">★★★★☆</div>
+        <p class="testimonio-texto">"Buena atención, excelente surtido y muy buena ubicación. Siempre tienen lo que necesito para mi negocio."</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">AC</div>
+          <div><div class="autor-nombre">Ana Cruz</div><div class="autor-rol">Propietaria de restaurante</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Formulario de asesoría -->
+<div style="background:var(--crema-osc);padding:60px 0">
+  <div class="container">
+    <div class="asesoria-wrap">
+      <div style="text-align:center">
+        <span class="etiqueta">Contáctanos</span>
+        <h2 class="titulo-seccion" style="margin-top:6px">Solicita Asesoría <span>Personalizada</span></h2>
+        <p style="color:var(--gris);font-size:14px;margin-top:10px;line-height:1.65">Cuéntanos sobre tu establecimiento y te ayudamos a encontrar la solución ideal.</p>
+      </div>
+      <div class="asesoria-form">
+        <div class="form-fila">
+          <div class="form-grupo">
+            <label>Nombre <span class="req">*</span></label>
+            <input type="text" placeholder="Tu nombre" id="inp-nombre">
+          </div>
+          <div class="form-grupo">
+            <label>Teléfono <span class="req">*</span></label>
+            <input type="tel" placeholder="81 XXXX XXXX" id="inp-tel">
+          </div>
+        </div>
+        <div class="form-fila">
+          <div class="form-grupo">
+            <label>Empresa / Negocio</label>
+            <input type="text" placeholder="Nombre de tu negocio" id="inp-empresa">
+          </div>
+          <div class="form-grupo">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="tu@email.com" id="inp-correo">
+          </div>
+        </div>
+        <div class="form-grupo">
+          <label>Tipo de negocio</label>
+          <select id="inp-tipo">
+            <option value="">— Selecciona —</option>
+            <option>Restaurante</option>
+            <option>Hotel</option>
+            <option>Punto de venta</option>
+            <option>Comedor industrial</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <button class="btn btn-rojo btn-enviar" onclick="enviarAsesoria()">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Enviar solicitud
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-marca"><img src="img/logookesos.png" alt="Kesos y Kosas"><p>Más de 50 años llevando calidad y tradición a las mesas de Nuevo León.</p><div class="redes"><a href="#" class="red-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" class="red-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></div></div>
+      <div class="footer-col"><h4>Navegación</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="productos.html">Productos</a></li><li><a href="sucursales.html">Sucursales</a></li><li><a href="clientes.html">Clientes</a></li><li><a href="bolsa.html">Bolsa de Trabajo</a></li></ul></div>
+      <div class="footer-col"><h4>Categorías</h4><ul><li><a href="productos.html">Carnes Rojas</a></li><li><a href="productos.html">Aves</a></li><li><a href="productos.html">Quesos y Lácteos</a></li><li><a href="productos.html">Jamones</a></li><li><a href="productos.html">Abarrotes</a></li></ul></div>
+      <div class="footer-col"><h4>Contacto</h4><div class="footer-contacto" style="margin-top:0"><a href="tel:8183583003"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.2.84.45 1.64.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.94 5.94l.61-.61a2 2 0 0 1 2.11-.45c.84.2 1.64.45 2.81.7A2 2 0 0 1 21.26 16.92z"/></svg>81 8358-3003</a><a href="mailto:contacto@kesosykosas.com"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contacto@kesosykosas.com</a></div></div>
+    </div>
+  </div>
+  <div class="footer-inferior"><span>© 2026 Kesos y Kosas · Todos los derechos reservados</span><span>Actualizado: Marzo 2026</span></div>
+</footer>
+
+<a href="https://wa.me/528183583003" class="wa-float" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><div class="wa-tooltip">Atención en línea</div></a>
+<div class="toast" id="toast"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span id="toast-msg"></span></div>
+
+<script src="js/main.js"></script>
+<script>
+function enviarAsesoria() {
+  const nombre = document.getElementById('inp-nombre').value.trim();
+  const tel    = document.getElementById('inp-tel').value.trim();
+  if (!nombre || !tel) {
+    mostrarToast('Por favor completa los campos obligatorios (*)');
+    return;
+  }
+  mostrarToast('Solicitud enviada. Te contactaremos pronto.');
+}
+</script>
+</body>
+</html>

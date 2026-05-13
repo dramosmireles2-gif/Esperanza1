@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesos y Kosas — Lácteos, Carnes y Abarrotes</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ANUNCIO -->
+<div class="anuncio-bar">
+  Oferta especial: Arrachera Premium $199/kg &mdash; Válida hasta el domingo &nbsp;|&nbsp; Abierto hoy: 7am – 10pm en todas las sucursales
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logookesos.png" alt="Kesos y Kosas">
+      </a>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar productos, marcas, cortes…">
+      <button aria-label="Buscar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+      </button>
+    </div>
+    <div class="header-actions">
+      <div class="location-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Escobedo, N.L.
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html"      id="nav-inicio">Inicio</a>
+    <a href="nosotros.html"   id="nav-nosotros">Nosotros</a>
+    <a href="productos.html"  id="nav-productos">Productos</a>
+    <a href="sucursales.html" id="nav-sucursales">Sucursales</a>
+    <a href="clientes.html"   id="nav-clientes">Clientes</a>
+    <a href="bolsa.html"      id="nav-bolsa">Bolsa de Trabajo</a>
+  </div>
+</nav>
+
+<!-- HERO con carrusel -->
+<section class="hero">
+
+  <!-- Slides de fondo -->
+  <div class="hero-slide activo">
+    <img src="img/arrachera.jpg" alt="Arrachera Premium">
+  </div>
+  <div class="hero-slide">
+    <img src="img/queso.jpg" alt="Quesos frescos">
+  </div>
+  <div class="hero-slide">
+    <img src="img/carnes.jpg" alt="Carnes frías seleccionadas">
+  </div>
+
+  <!-- Contenido -->
+  <div class="hero-content container">
+    <div class="hero-tag">Oferta de la semana</div>
+    <h1>Calidad que <em>sabe a tradición</em></h1>
+    <p class="hero-desc">Más de 50 años llevando los mejores quesos, carnes y abarrotes directamente a tu mesa. Frescos, seleccionados, auténticos.</p>
+    <div class="hero-actions">
+      <a href="productos.html" class="btn btn-amarillo">Ver Productos</a>
+      <a href="sucursales.html" class="btn btn-outline-blanco">Nuestras Sucursales</a>
+    </div>
+    <div class="hero-dots" id="hero-dots">
+      <button class="hero-dot activo" aria-label="Slide 1"></button>
+      <button class="hero-dot" aria-label="Slide 2"></button>
+      <button class="hero-dot" aria-label="Slide 3"></button>
+    </div>
+  </div>
+
+  <!-- Badge de precio -->
+  <div class="hero-badge">
+    <div class="badge-label">Oferta especial</div>
+    <div class="badge-precio">$199</div>
+    <div class="badge-prod">Arrachera / kg</div>
+  </div>
+
+</section>
+
+<!-- ACCESOS RÁPIDOS -->
+<div class="accesos">
+  <div class="accesos-grid">
+    <a href="productos.html" class="acceso-item">
+      <div class="acceso-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <div>
+        <div class="acceso-label">Nuestros Productos</div>
+        <div class="acceso-sub">Carnes, quesos y más</div>
+      </div>
+    </a>
+    <a href="sucursales.html" class="acceso-item">
+      <div class="acceso-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <div class="acceso-label">Sucursales</div>
+        <div class="acceso-sub">Encuéntranos cerca</div>
+      </div>
+    </a>
+    <a href="https://wa.me/528183583003" target="_blank" class="acceso-item">
+      <div class="acceso-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <div class="acceso-label">Atención en Línea</div>
+        <div class="acceso-sub">Vía WhatsApp</div>
+      </div>
+    </a>
+    <a href="bolsa.html" class="acceso-item">
+      <div class="acceso-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      </div>
+      <div>
+        <div class="acceso-label">Bolsa de Trabajo</div>
+        <div class="acceso-sub">Únete al equipo</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- RECETA DE LA SEMANA -->
+<section class="receta-seccion">
+  <div class="container">
+    <div class="receta-inner">
+      <div>
+        <span class="etiqueta etiqueta-blanco">Receta de la semana</span>
+        <h2 class="titulo-seccion titulo-blanco">Queso Fundido <span>con Chorizo</span></h2>
+        <p class="receta-desc">El platillo tradicional mexicano también conocido como "Choriqueso". Un clásico preparado con los mejores quesos y chorizos de Kesos y Kosas.</p>
+        <div class="receta-pasos">
+          <div class="receta-paso">
+            <span class="paso-num">1</span>
+            <span class="paso-texto"><strong>Dorar el chorizo:</strong> Fríe 200 g de chorizo en sartén a fuego medio hasta que suelte su grasa.</span>
+          </div>
+          <div class="receta-paso">
+            <span class="paso-num">2</span>
+            <span class="paso-texto"><strong>Agregar queso:</strong> Añade 300 g de queso manchego rallado sobre el chorizo cocido.</span>
+          </div>
+          <div class="receta-paso">
+            <span class="paso-num">3</span>
+            <span class="paso-texto"><strong>Fundir a fuego bajo:</strong> Cubre y espera 3–4 minutos a que derrita completamente.</span>
+          </div>
+          <div class="receta-paso">
+            <span class="paso-num">4</span>
+            <span class="paso-texto"><strong>Servir caliente:</strong> Acompaña con tortillas de harina recién hechas.</span>
+          </div>
+        </div>
+      </div>
+      <div class="receta-imagen">
+        <img src="img/receta-choriqueso.jpg" alt="Queso Fundido con Chorizo">
+        <div class="receta-overlay"></div>
+        <div class="receta-pie">Queso Fundido con Chorizo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER B2B -->
+<div class="container">
+  <div class="banner-b2b">
+    <div class="banner-contenido">
+      <span class="etiqueta etiqueta-amarillo">Pedidos para negocio</span>
+      <h2>¿Tienes un restaurante, hotel o comedor?</h2>
+      <p>Ofrecemos productos de alta calidad a precios competitivos para negocios. Consulta nuestras condiciones especiales para clientes frecuentes.</p>
+      <a href="clientes.html" class="btn btn-amarillo">Ver más para clientes</a>
+    </div>
+    <div class="banner-imagen">
+      <img src="img/banner-b2b.jpg" alt="Productos para negocio">
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-marca">
+        <img src="img/logofooter.png" alt="Kesos y Kosas">
+        <p>Más de 50 años llevando calidad y tradición a las mesas de Nuevo León.</p>
+        <div class="redes">
+          <a href="#" class="red-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="red-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="red-btn" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="sucursales.html">Sucursales</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="bolsa.html">Bolsa de Trabajo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="productos.html">Carnes Rojas</a></li>
+          <li><a href="productos.html">Aves</a></li>
+          <li><a href="productos.html">Quesos y Lácteos</a></li>
+          <li><a href="productos.html">Jamones</a></li>
+          <li><a href="productos.html">Abarrotes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Boletín de Ofertas</h4>
+        <p style="font-size:13px;margin-bottom:14px;line-height:1.65">Recibe nuestras promociones semanales.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="tu@email.com">
+          <button class="btn btn-rojo" onclick="mostrarToast('Suscrito correctamente')">Suscribirse</button>
+        </div>
+        <div class="footer-contacto">
+          <a href="tel:8183583003">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.2.84.45 1.64.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.94 5.94l.61-.61a2 2 0 0 1 2.11-.45c.84.2 1.64.45 2.81.7A2 2 0 0 1 21.26 16.92z"/></svg>
+            81 8358-3003
+          </a>
+          <a href="mailto:contacto@kesosykosas.com">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            contacto@kesosykosas.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-inferior">
+    <span>© 2026 Kesos y Kosas · Todos los derechos reservados</span>
+    <span>Actualizado: Marzo 2026</span>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/528183583003" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  <div class="wa-tooltip">Atención en línea</div>
+</a>
+
+<div class="toast" id="toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg"></span>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Carrusel hero
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  let idx = 0;
+
+  function irSlide(n) {
+    slides[idx].classList.remove('activo');
+    dots[idx].classList.remove('activo');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('activo');
+    dots[idx].classList.add('activo');
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener('click', () => irSlide(i)));
+  setInterval(() => irSlide(idx + 1), 4500);
+</script>
+</body>
+</html>

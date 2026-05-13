@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos — Kesos y Kosas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/productos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="anuncio-bar">
+  Oferta especial: Arrachera Premium $199/kg &mdash; Válida hasta el domingo
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><a href="index.html"><img src="img/logookesos.png" alt="Kesos y Kosas"></a></div>
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar productos…" id="searchInput" oninput="filtrar()">
+      <button aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg></button>
+    </div>
+    <div class="header-actions">
+      <div class="location-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Escobedo, N.L.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html"      id="nav-inicio">Inicio</a>
+    <a href="nosotros.html"   id="nav-nosotros">Nosotros</a>
+    <a href="productos.html"  id="nav-productos" class="active">Productos</a>
+    <a href="sucursales.html" id="nav-sucursales">Sucursales</a>
+    <a href="clientes.html"   id="nav-clientes">Clientes</a>
+    <a href="bolsa.html"      id="nav-bolsa">Bolsa de Trabajo</a>
+  </div>
+</nav>
+
+<!-- Encabezado de página -->
+<div class="hero-pagina">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Productos</span>
+    </div>
+    <h1 class="titulo-seccion titulo-blanco">Nuestro <span>Catálogo</span></h1>
+    <p style="color:rgba(255,255,255,.6);font-size:15px;margin-top:6px;line-height:1.65">Explora y filtra nuestra selección de productos frescos.</p>
+  </div>
+</div>
+
+<!-- Chips de categoría -->
+<div style="background:var(--blanco);border-bottom:1px solid var(--gris-claro);padding:14px 0">
+  <div class="container">
+    <div class="categorias-chips" id="chips">
+      <button class="chip activo" data-cat="todos"      onclick="selCat(this,'todos')">Todos</button>
+      <button class="chip"        data-cat="Carnes"     onclick="selCat(this,'Carnes')">Carnes Rojas</button>
+      <button class="chip"        data-cat="Aves"       onclick="selCat(this,'Aves')">Aves</button>
+      <button class="chip"        data-cat="Quesos"     onclick="selCat(this,'Quesos')">Quesos</button>
+      <button class="chip"        data-cat="Jamones"    onclick="selCat(this,'Jamones')">Jamones</button>
+      <button class="chip"        data-cat="Abarrotes"  onclick="selCat(this,'Abarrotes')">Abarrotes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Layout principal -->
+<div class="container">
+  <div class="productos-layout">
+
+    <!-- Panel de filtros -->
+    <aside class="filtros-panel">
+      <h3>Filtros</h3>
+
+      <div class="filtro-grupo">
+        <label>Disponibilidad</label>
+        <div class="filtro-opciones">
+          <label class="filtro-opcion">
+            <input type="radio" name="disp" value="todos" checked onchange="filtrar()"> Todos
+          </label>
+          <label class="filtro-opcion">
+            <input type="radio" name="disp" value="disponible" onchange="filtrar()"> Disponibles
+          </label>
+          <label class="filtro-opcion">
+            <input type="radio" name="disp" value="oferta" onchange="filtrar()"> En oferta
+          </label>
+        </div>
+      </div>
+
+      <hr class="filtro-sep">
+
+      <div class="filtro-grupo">
+        <label>Precio máximo</label>
+        <div class="filtro-opciones">
+          <label class="filtro-opcion">
+            <input type="radio" name="precio" value="todos" checked onchange="filtrar()"> Todos
+          </label>
+          <label class="filtro-opcion">
+            <input type="radio" name="precio" value="150" onchange="filtrar()"> Hasta $150
+          </label>
+          <label class="filtro-opcion">
+            <input type="radio" name="precio" value="300" onchange="filtrar()"> Hasta $300
+          </label>
+          <label class="filtro-opcion">
+            <input type="radio" name="precio" value="500" onchange="filtrar()"> Hasta $500
+          </label>
+        </div>
+      </div>
+
+      <hr class="filtro-sep">
+      <button class="btn-limpiar" onclick="limpiarFiltros()">Limpiar filtros</button>
+    </aside>
+
+    <!-- Resultados -->
+    <div>
+      <div class="productos-header">
+        <div class="productos-count">Mostrando <strong id="count">0</strong> productos</div>
+        <select class="productos-sort" id="sortSelect" onchange="filtrar()">
+          <option value="default">Orden: Destacados</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre A–Z</option>
+        </select>
+      </div>
+
+      <div class="productos-grid" id="grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer igual que index -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-marca">
+        <img src="img/logofooter.png" alt="Kesos y Kosas">
+        <p>Más de 50 años llevando calidad y tradición a las mesas de Nuevo León.</p>
+        <div class="redes">
+          <a href="#" class="red-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="red-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="red-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="sucursales.html">Sucursales</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="bolsa.html">Bolsa de Trabajo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="productos.html">Carnes Rojas</a></li>
+          <li><a href="productos.html">Aves</a></li>
+          <li><a href="productos.html">Quesos y Lácteos</a></li>
+          <li><a href="productos.html">Jamones</a></li>
+          <li><a href="productos.html">Abarrotes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <div class="footer-contacto" style="margin-top:0">
+          <a href="tel:8183583003"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.2.84.45 1.64.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.94 5.94l.61-.61a2 2 0 0 1 2.11-.45c.84.2 1.64.45 2.81.7A2 2 0 0 1 21.26 16.92z"/></svg>81 8358-3003</a>
+          <a href="mailto:contacto@kesosykosas.com"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contacto@kesosykosas.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-inferior">
+    <span>© 2026 Kesos y Kosas · Todos los derechos reservados</span>
+    <span>Actualizado: Marzo 2026</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/528183583003" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  <div class="wa-tooltip">Atención en línea</div>
+</a>
+<div class="toast" id="toast"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span id="toast-msg"></span></div>
+
+<script src="js/main.js"></script>
+<script>
+// Catálogo de productos de ejemplo (sin carrito)
+const PRODUCTOS = [
+  { id:1,  nombre:'Arrachera Premium',     cat:'Carnes',    precio:199, oferta:true,  disp:true, img: 'img/arrachera.jpg'},
+  { id:2,  nombre:'Rib Eye',               cat:'Carnes',    precio:320, oferta:false, disp:true, img: "img/ribeye.jpg" },
+  { id:3,  nombre:'Filete de Res',         cat:'Carnes',    precio:280, oferta:false, disp:true, img: "img/filete.jpg"  },
+  { id:4,  nombre:'Sirloin',               cat:'Carnes',    precio:250, oferta:false, disp:true, img: "img/sirloin.jpg"  },
+  { id:5,  nombre:'Milanesa de Res',       cat:'Carnes',    precio:145, oferta:true,  disp:true, img: "img/milanesa.jpg"  },
+  { id:6,  nombre:'Pechuga de Pollo',      cat:'Aves',      precio:89,  oferta:false, disp:true, img: "img/pechuga.jfif"  },
+  { id:7,  nombre:'Pollo Entero',          cat:'Aves',      precio:129, oferta:true,  disp:true, img: "img/pollo.jpg"  },
+  { id:8,  nombre:'Pierna de Pollo',       cat:'Aves',      precio:75,  oferta:false, disp:true, img: "img/pierna.jpg"  },
+  { id:9,  nombre:'Queso Manchego',        cat:'Quesos',    precio:165, oferta:false, disp:true, img: "img/manchego.jpg"  },
+  { id:10, nombre:'Queso Oaxaca',          cat:'Quesos',    precio:145, oferta:false, disp:true, img: "img/oaxaca.jpg"  },
+  { id:11, nombre:'Queso Panela',          cat:'Quesos',    precio:95,  oferta:true,  disp:true, img: "img/panela.jpg"   },
+  { id:12, nombre:'Queso Chihuahua',       cat:'Quesos',    precio:180, oferta:false, disp:false, img: "img/chihuahua.jpg" },
+  { id:13, nombre:'Jamón Serrano',         cat:'Jamones',   precio:210, oferta:false, disp:true, img: "img/serrano.jpg"  },
+  { id:14, nombre:'Jamón de Pierna',       cat:'Jamones',   precio:98,  oferta:false, disp:true, img: "img/jamon.jpg"  },
+  { id:15, nombre:'Jamón Horneado',        cat:'Jamones',   precio:115, oferta:true,  disp:true, img: "img/horneado.jpeg"  },
+  { id:16, nombre:'Aceite de Oliva 500ml', cat:'Abarrotes', precio:145, oferta:false, disp:true, img: "img/oliva.jpg"  },
+  { id:17, nombre:'Arroz 2 kg',            cat:'Abarrotes', precio:65,  oferta:false, disp:true, img: "img/arroz.jpg"  },
+  { id:18, nombre:'Pasta Italiana 500g',   cat:'Abarrotes', precio:48,  oferta:false, disp:true, img: "img/pasta.jpg"  },
+];
+
+let catActiva = 'todos';
+
+function selCat(el, cat) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('activo'));
+  el.classList.add('activo');
+  catActiva = cat;
+  filtrar();
+}
+
+function filtrar() {
+  const texto = (document.getElementById('searchInput').value || '').toLowerCase();
+  const disp  = document.querySelector('input[name="disp"]:checked').value;
+  const prec  = document.querySelector('input[name="precio"]:checked').value;
+  const sort  = document.getElementById('sortSelect').value;
+
+  let lista = PRODUCTOS.filter(p => {
+    if (catActiva !== 'todos' && p.cat !== catActiva) return false;
+    if (texto && !p.nombre.toLowerCase().includes(texto)) return false;
+    if (disp === 'disponible' && !p.disp) return false;
+    if (disp === 'oferta' && !p.oferta) return false;
+    if (prec !== 'todos' && p.precio > Number(prec)) return false;
+    return true;
+  });
+
+  if (sort === 'precio-asc')  lista.sort((a,b) => a.precio - b.precio);
+  if (sort === 'precio-desc') lista.sort((a,b) => b.precio - a.precio);
+  if (sort === 'nombre')      lista.sort((a,b) => a.nombre.localeCompare(b.nombre));
+
+  renderGrid(lista);
+}
+
+function renderGrid(lista) {
+  const grid = document.getElementById('grid');
+  document.getElementById('count').textContent = lista.length;
+
+  if (lista.length === 0) {
+    grid.innerHTML = `<div class="sin-resultados">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <div>No se encontraron productos con esos filtros.</div>
+    </div>`;
+    return;
+  }
+
+grid.innerHTML = lista.map(p => `
+  <div class="producto-card" data-id="${p.id}">
+    <div class="producto-img">
+      ${p.img
+        ? `<img src="${p.img}" alt="${p.nombre}">`
+        : `<div class="producto-img-placeholder">
+             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9l4-4 4 4 4-4 4 4"/><path d="M3 15l4 4 4-4 4 4 4-4"/></svg>
+           </div>`
+      }
+    </div>
+    <div class="producto-info">
+        <div class="producto-cat">${p.cat}${p.oferta ? ' · <span style="color:var(--rojo)">Oferta</span>' : ''}${!p.disp ? ' · <span style="color:var(--gris)">Sin stock</span>' : ''}</div>
+        <div class="producto-nombre">${p.nombre}</div>
+        <div class="producto-precio">$${p.precio} <span class="unidad">/ kg</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function limpiarFiltros() {
+  document.querySelector('input[name="disp"][value="todos"]').checked = true;
+  document.querySelector('input[name="precio"][value="todos"]').checked = true;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('sortSelect').value = 'default';
+  selCat(document.querySelector('.chip[data-cat="todos"]'), 'todos');
+}
+
+// Inicial
+filtrar();
+</script>
+</body>
+</html>
